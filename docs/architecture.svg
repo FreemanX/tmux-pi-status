@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-label="pi-tmux-status architecture: pi writes an OSC 7501 report, the extension parses it, writes a per-pane JSON spool record, and in drive mode runs the dots script so the tmux window bar shows a colored dot">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title   { font-family: system-ui, sans-serif; font-size: 27px; font-weight: 700; fill: #0f172a; }
+      .sub     { font-family: system-ui, sans-serif; font-size: 13px; fill: #64748b; }
+      .stage   { font-family: system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #2563eb; letter-spacing: 1.1px; }
+      .panel   { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1.4; }
+      .subbox  { fill: #f8fafc; stroke: #e2e8f0; stroke-width: 1.2; }
+      .term    { fill: #0f172a; }
+      .h       { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .sh      { font-family: system-ui, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .m       { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #334155; }
+      .ms      { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10px; fill: #475569; }
+      .key     { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; fill: #64748b; }
+      .val     { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; fill: #0f172a; }
+      .note    { font-family: system-ui, sans-serif; font-size: 10.5px; fill: #64748b; }
+      .c1      { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; fill: #94a3b8; }
+      .c2      { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; fill: #7dd3fc; }
+      .c3      { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; fill: #86efac; }
+      .flow    { fill: none; stroke: #475569; stroke-width: 1.7; marker-end: url(#arrow); }
+      .alabel  { font-family: system-ui, sans-serif; font-size: 10.5px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="900" fill="#f8fafc"/>
+
+  <text class="title" x="30" y="48">pi-tmux-status</text>
+  <text class="sub" x="30" y="72">A pi session's state reaches the tmux window bar: OSC 7501 report &#8594; parser &#8594; per-pane spool + dots script &#8594; @pi_emojis</text>
+
+  <text class="stage" x="30" y="104">1  PI PANE</text>
+  <text class="stage" x="364" y="104">2  EXTENSION  pi-tmux-status.ts</text>
+  <text class="stage" x="738" y="104">3  SINKS</text>
+  <text class="stage" x="1102" y="104">4  TMUX SERVER</text>
+
+  <!-- ============ 1. pi pane ============ -->
+  <rect class="panel" x="30" y="114" width="300" height="486" rx="12"/>
+
+  <rect class="term" x="44" y="132" width="272" height="158" rx="8"/>
+  <text class="c1" x="58" y="156">$ pi</text>
+  <text class="c2" x="58" y="182">ESC]7501;state=working:app=pi:</text>
+  <text class="c2" x="58" y="200">  msg=cnVubmluZyB0ZXN0cw== ESC\</text>
+  <text class="c1" x="58" y="228">(written to stdout)</text>
+  <text class="c3" x="58" y="256">TMUX_PANE=%0</text>
+  <text class="c3" x="58" y="274">PI_PROGRAM_STATUS=1</text>
+
+  <text class="sh" x="44" y="316">decoded payload</text>
+  <rect class="subbox" x="44" y="326" width="272" height="112" rx="8"/>
+  <text class="key" x="58" y="350">state</text><text class="val" x="128" y="350">working</text>
+  <text class="key" x="58" y="374">app</text><text class="val" x="128" y="374">pi</text>
+  <text class="key" x="58" y="398">kind</text><text class="ms" x="128" y="398">(none)</text>
+  <text class="key" x="58" y="422">msg</text><text class="val" x="128" y="422">"running tests"</text>
+
+  <text class="sh" x="44" y="466">states pi emits</text>
+  <g>
+    <rect class="subbox" x="44" y="476" width="84" height="24" rx="6"/><text class="ms" x="58" y="493">working</text>
+    <rect class="subbox" x="138" y="476" width="84" height="24" rx="6"/><text class="ms" x="152" y="493">blocked</text>
+    <rect class="subbox" x="232" y="476" width="84" height="24" rx="6"/><text class="ms" x="246" y="493">done</text>
+    <rect class="subbox" x="44" y="508" width="84" height="24" rx="6"/><text class="ms" x="58" y="525">error</text>
+    <rect class="subbox" x="138" y="508" width="84" height="24" rx="6"/><text class="ms" x="152" y="525">idle</text>
+    <rect class="subbox" x="232" y="508" width="84" height="24" rx="6"/><text class="ms" x="246" y="525">clear</text>
+  </g>
+  <text class="note" x="44" y="562">Only the tmux pane gets a dot; a pi</text>
+  <text class="note" x="44" y="578">session outside tmux does no work.</text>
+
+  <!-- ============ 2. extension: tap + parser ============ -->
+  <rect class="panel" x="364" y="114" width="340" height="486" rx="12"/>
+
+  <text class="sh" x="378" y="140">tap: observe only</text>
+  <rect class="term" x="378" y="150" width="312" height="104" rx="8"/>
+  <text class="c2" x="390" y="174">stdout.write = (chunk) =&gt; {</text>
+  <text class="c2" x="390" y="194">  tap(chunk)              // parse</text>
+  <text class="c2" x="390" y="214">  return original(chunk)  // unchanged</text>
+  <text class="c2" x="390" y="234">}</text>
+  <text class="note" x="378" y="276">The same chunk reaches pi's terminal, byte for byte.</text>
+
+  <text class="sh" x="378" y="310">parser: one report split over two writes</text>
+  <rect class="subbox" x="378" y="320" width="312" height="150" rx="8"/>
+  <text class="ms" x="392" y="344">write 1   ESC]7501;state=wor</text>
+  <text class="ms" x="392" y="364">write 2   king:app=pi ESC\</text>
+  <line x1="404" y1="376" x2="404" y2="392" stroke="#94a3b8" stroke-width="1.4"/>
+  <path d="M400 392 L404 398 L408 392" fill="none" stroke="#94a3b8" stroke-width="1.4"/>
+  <text class="ms" x="416" y="392">partial report buffered, nothing emitted</text>
+  <text class="ms" x="416" y="412">complete report emitted:</text>
+  <text class="m" x="392" y="436">{ state: "working", app: "pi" }</text>
+  <text class="ms" x="392" y="458">dedupe: identical state+kind+msg dropped</text>
+
+  <text class="note" x="378" y="492">The buffer keeps a partial report across chunks, caps the</text>
+  <text class="note" x="378" y="508">unterminated tail at 4096 B and resyncs, drops a bad base64</text>
+  <text class="note" x="378" y="524">msg but keeps the state, and ignores an app other than pi.</text>
+  <text class="note" x="378" y="546">Clear reports from Ctrl+Z and the external editor are</text>
+  <text class="note" x="378" y="562">ignored: the dot stays until the pi process exits.</text>
+
+  <!-- ============ 3. sinks ============ -->
+  <rect class="panel" x="738" y="114" width="330" height="486" rx="12"/>
+
+  <text class="sh" x="752" y="140">spool record &#183; log and drive modes</text>
+  <rect class="subbox" x="752" y="150" width="302" height="196" rx="8"/>
+  <text class="ms" x="766" y="174">~/.cache/pi-status/default-79843-%0</text>
+  <line x1="766" y1="186" x2="1040" y2="186" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="ms" x="766" y="208">{</text>
+  <text class="ms" x="766" y="228">  "schema_version": 1, "app": "pi",</text>
+  <text class="ms" x="766" y="248">  "state": "working", "kind": null,</text>
+  <text class="ms" x="766" y="268">  "msg": "running tests",</text>
+  <text class="ms" x="766" y="288">  "ts": 1797936069786, "pid": 79843,</text>
+  <text class="ms" x="766" y="308">  "session_id": "01a29d57-3c19-70bc"</text>
+  <text class="ms" x="766" y="328">}</text>
+  <text class="note" x="766" y="386" text-anchor="start">dir 0700, file 0600, unique temp file + rename.</text>
+  <text class="note" x="766" y="404" text-anchor="start">Removed at process exit; rewritten at session_start</text>
+  <text class="note" x="766" y="420" text-anchor="start">with the current session id (also after /new, /fork).</text>
+
+  <text class="sh" x="752" y="452">drive mode &#183; PI_OSC_STATUS=drive</text>
+  <rect class="subbox" x="752" y="462" width="302" height="120" rx="8"/>
+  <text class="m" x="766" y="486">bash ~/.tmux/pi_status_update.sh working</text>
+  <text class="ms" x="766" y="508">TMUX_PANE preserved for the script</text>
+  <text class="ms" x="766" y="530">one retry on a resolved nonzero exit</text>
+  <text class="ms" x="766" y="552">no retry on a killed timeout result</text>
+  <text class="ms" x="766" y="574">clear runs synchronously at process exit</text>
+
+  <!-- ============ 4. tmux ============ -->
+  <rect class="panel" x="1102" y="114" width="308" height="486" rx="12"/>
+
+  <text class="sh" x="1116" y="140">dots script</text>
+  <rect class="subbox" x="1116" y="150" width="280" height="104" rx="8"/>
+  <text class="ms" x="1130" y="174">tmux/pi_status_update.sh</text>
+  <text class="ms" x="1130" y="196">writes a dot for the pane</text>
+  <text class="ms" x="1130" y="218">mkdir lock dir (no lock binary)</text>
+  <text class="ms" x="1130" y="240">aggregates the whole window</text>
+
+  <text class="sh" x="1116" y="286">state file &#183; one per pane</text>
+  <rect class="subbox" x="1116" y="296" width="280" height="96" rx="8"/>
+  <text class="ms" x="1130" y="320">~/.tmux/pi_status/default-79843/%0</text>
+  <text class="ms" x="1130" y="344" font-size="9.5">&#x1F7E2;|1797653633-68215-69039|68215|1797653633</text>
+  <text class="ms" x="1130" y="368">emoji | token | owner_pid | epoch</text>
+
+  <text class="sh" x="1116" y="420">window option</text>
+  <rect class="subbox" x="1116" y="430" width="280" height="60" rx="8"/>
+  <text class="m" x="1130" y="454">@pi_emojis = &#x1F7E1;&#x1F7E2;</text>
+  <text class="ms" x="1130" y="476">all pi panes in the window, in pane order</text>
+
+  <text class="sh" x="1116" y="524">the tmux window list</text>
+  <rect class="term" x="1116" y="534" width="280" height="34" rx="5"/>
+  <text class="ms" x="1126" y="556" fill="#94a3b8">pi-status</text>
+  <text class="ms" x="1186" y="556" fill="#e2e8f0">0:pi</text>
+  <circle cx="1222" cy="551" r="6" fill="#30a46c"/>
+  <text class="ms" x="1244" y="556" fill="#e2e8f0">1:edit</text>
+  <circle cx="1292" cy="551" r="6" fill="#f2c037"/>
+  <circle cx="1308" cy="551" r="6" fill="#30a46c"/>
+  <text class="ms" x="1386" y="556" fill="#94a3b8" text-anchor="end">21:39</text>
+  <text class="note" x="1116" y="588">Window 0 runs one pi session, window 1 runs two.</text>
+
+  <!-- ============ flow arrows ============ -->
+  <line class="flow" x1="330" y1="200" x2="358" y2="200"/>
+  <text class="alabel" x="344" y="192" text-anchor="middle">bytes</text>
+
+  <line class="flow" x1="704" y1="200" x2="732" y2="200"/>
+  <text class="alabel" x="718" y="192" text-anchor="middle">event</text>
+
+  <path class="flow" d="M1054 522 L1092 522 L1092 200 L1098 200"/>
+  <text class="alabel" x="1082" y="470" text-anchor="middle" transform="rotate(-90 1082 470)">bash + dot arg</text>
+
+  <!-- ============ bottom: state to dot mapping ============ -->
+  <text class="stage" x="30" y="638">STATE TO DOT</text>
+  <rect class="panel" x="30" y="648" width="640" height="236" rx="12"/>
+  <text class="ms" x="50" y="674">pi state</text>
+  <text class="ms" x="240" y="674">dot arg</text>
+  <text class="ms" x="372" y="674">dot</text>
+  <text class="ms" x="424" y="674">what the window bar shows</text>
+  <line x1="50" y1="684" x2="650" y2="684" stroke="#e2e8f0" stroke-width="1"/>
+
+  <text class="m" x="50" y="712">working</text>
+  <text class="m" x="240" y="712">working</text>
+  <circle cx="382" cy="707" r="8" fill="#f2c037"/>
+  <text class="note" x="424" y="712">agent is running</text>
+
+  <text class="m" x="50" y="744">blocked, error</text>
+  <text class="m" x="240" y="744">blocked</text>
+  <circle cx="382" cy="739" r="8" fill="#e5484d"/>
+  <text class="note" x="424" y="744">waiting for you, or failed</text>
+
+  <text class="m" x="50" y="776">done, idle</text>
+  <text class="m" x="240" y="776">ready</text>
+  <circle cx="382" cy="771" r="8" fill="#30a46c"/>
+  <text class="note" x="424" y="776">finished, ready for input</text>
+
+  <text class="m" x="50" y="808">ready after the idle delay</text>
+  <text class="m" x="240" y="808">waiting</text>
+  <circle cx="382" cy="803" r="8" fill="#eef2f7" stroke="#b6c2d1" stroke-width="1.4"/>
+  <text class="note" x="424" y="808">quiet for a while (PI_TMUX_IDLE_AFTER_SECONDS)</text>
+
+  <text class="m" x="50" y="840">clear, at process exit</text>
+  <text class="m" x="240" y="840">clear</text>
+  <circle cx="382" cy="835" r="8" fill="none" stroke="#b6c2d1" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <text class="note" x="424" y="840">dot removed</text>
+
+  <text class="ms" x="50" y="868">circle dots by default; squares with PI_TMUX_STATUS_SHAPE=square</text>
+
+  <!-- ============ bottom: wire format ============ -->
+  <text class="stage" x="704" y="638">WIRE FORMAT</text>
+  <rect class="panel" x="704" y="648" width="330" height="236" rx="12"/>
+  <text class="m" x="722" y="676">ESC ] 7501 ; state=working</text>
+  <text class="m" x="722" y="698">  :app=pi :kind=permission</text>
+  <text class="m" x="722" y="720">  :msg=cnVubmluZyB0ZXN0cw==</text>
+  <text class="m" x="722" y="742">  ST</text>
+  <text class="ms" x="722" y="764">ST = ESC \ or BEL; msg is base64 UTF-8</text>
+  <text class="ms" x="722" y="786">state: working | blocked | done | error |</text>
+  <text class="ms" x="722" y="804">       idle | clear</text>
+  <line x1="722" y1="820" x2="1016" y2="820" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="ms" x="722" y="842">Without PI_PROGRAM_STATUS pi asks the terminal</text>
+  <text class="ms" x="722" y="860">first (payload ?); tmux never forwards the reply.</text>
+
+  <!-- ============ bottom: modes and guards ============ -->
+  <text class="stage" x="1068" y="638">MODES AND GUARDS</text>
+  <rect class="panel" x="1068" y="648" width="342" height="236" rx="12"/>
+  <text class="ms" x="1086" y="676">PI_OSC_STATUS=log</text><text class="note" x="1244" y="676">spool only (default)</text>
+  <text class="ms" x="1086" y="700">PI_OSC_STATUS=drive</text><text class="note" x="1244" y="700">spool + dots</text>
+  <text class="ms" x="1086" y="724">PI_OSC_STATUS=0</text><text class="note" x="1244" y="724">off</text>
+  <line x1="1086" y1="740" x2="1392" y2="740" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="ms" x="1086" y="762">PI_PROGRAM_STATUS=1</text><text class="note" x="1244" y="762">required under tmux</text>
+  <text class="ms" x="1086" y="786">PI_TMUX_PI_STATUS_EXT=0</text><text class="note" x="1244" y="786">extension off</text>
+  <text class="ms" x="1086" y="810">TMUX unset</text><text class="note" x="1244" y="810">no work at all</text>
+  <text class="ms" x="1086" y="834">watchdog</text><text class="note" x="1244" y="834">warns 15 s after start</text>
+  <text class="ms" x="1086" y="858">mode change</text><text class="note" x="1244" y="858">/reload or restart</text>
+</svg>

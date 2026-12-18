@@ -1,0 +1,43 @@
+{
+  "name": "pi-tmux-status",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Window dots from pi OSC 7501 state reports.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "tmux",
+    "osc-7501",
+    "terminal-status",
+    "tmux-window-status"
+  ],
+  "license": "MIT",
+  "author": "FreemanX",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FreemanX/pi-tmux-status.git"
+  },
+  "homepage": "https://github.com/FreemanX/pi-tmux-status#readme",
+  "bugs": {
+    "url": "https://github.com/FreemanX/pi-tmux-status/issues"
+  },
+  "scripts": {
+    "test": "node extensions/lib/osc7501.test.mjs && node extensions/lib/pane-status-spool.test.mjs && node extensions/lib/pi-status-script.test.mjs && node extensions/pi-tmux-status.test.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "files": [
+    "extensions/",
+    "!extensions/**/*.test.mjs",
+    "tmux/",
+    "docs/",
+    "CHANGELOG.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/pi-tmux-status.ts"
+    ],
+    "image": "./docs/screenshot.png"
+  }
+}
